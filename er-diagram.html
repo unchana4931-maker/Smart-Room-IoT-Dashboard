@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ER Diagram | RoomSense</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Tahoma,sans-serif;background:#f4f7fb;color:#1e293b}
+header{background:#17233b;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+header a{color:white;text-decoration:none}
+main{max-width:1100px;margin:30px auto;padding:0 20px}
+.card{background:white;padding:22px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 20px #17233b0b}
+h1{font-size:25px}h2{font-size:18px}
+p,li{color:#718096;font-size:14px;line-height:1.8}
+.diagram{overflow:auto;padding:15px;background:#fbfcff;border:1px solid #e8edf4;border-radius:12px}
+.mermaid{min-width:600px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #e8edf4}
+th{background:#f8faff}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head>
+<body>
+<header>
+<strong>⌁ RoomSense | ER Diagram</strong>
+<a href="index.html">← กลับ Dashboard</a>
+</header>
+<main>
+<h1>ER Diagram ฐานข้อมูล Smart Room IoT</h1>
+<p>แสดงเอนทิตีและความสัมพันธ์สำหรับจัดเก็บข้อมูลเซนเซอร์และอุปกรณ์ Output</p>
+
+<div class="card">
+<h2>แผนภาพ ER</h2>
+<div class="diagram">
+<pre class="mermaid">
+erDiagram
+    SENSORS ||--o{ SENSOR_READINGS : records
+    OUTPUT_DEVICES ||--o{ OUTPUT_LOGS : stores
+
+    SENSORS {
+        int sensor_id PK
+        string sensor_name
+        string sensor_type
+        string unit
+        string location
+    }
+
+    SENSOR_READINGS {
+        int reading_id PK
+        int sensor_id FK
+        decimal value
+        datetime recorded_at
+        string status
+    }
+
+    OUTPUT_DEVICES {
+        int output_id PK
+        string output_name
+        string pin
+        boolean current_state
+    }
+
+    OUTPUT_LOGS {
+        int log_id PK
+        int output_id FK
+        boolean state
+        datetime changed_at
+    }
+</pre>
+</div>
+</div>
+
+<div class="card">
+<h2>รายละเอียดเอนทิตี</h2>
+<table>
+<tr><th>เอนทิตี</th><th>คีย์หลัก (PK)</th><th>หน้าที่</th></tr>
+<tr><td>Sensors</td><td>sensor_id</td><td>เก็บข้อมูลประจำตัวเซนเซอร์</td></tr>
+<tr><td>Sensor_Readings</td><td>reading_id</td><td>เก็บค่าที่เซนเซอร์วัดได้</td></tr>
+<tr><td>Output_Devices</td><td>output_id</td><td>เก็บข้อมูลอุปกรณ์ควบคุม 4 ช่อง</td></tr>
+<tr><td>Output_Logs</td><td>log_id</td><td>เก็บประวัติการเปิดและปิดอุปกรณ์</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>ความสัมพันธ์</h2>
+<ul>
+<li><b>Sensors → Sensor_Readings:</b> เซนเซอร์หนึ่งตัวมีข้อมูลการวัดได้หลายรายการ</li>
+<li><b>Output_Devices → Output_Logs:</b> อุปกรณ์หนึ่งตัวมีประวัติการเปลี่ยนสถานะได้หลายรายการ</li>
+<li><b>PK:</b> Primary Key ใช้ระบุแถวข้อมูลแต่ละรายการ</li>
+<li><b>FK:</b> Foreign Key ใช้เชื่อมความสัมพันธ์ระหว่างตาราง</li>
+</ul>
+</div>
+</main>
+<script>
+mermaid.initialize({startOnLoad:true,theme:'default',er:{useMaxWidth:true}});
+</script>
+</body>
+</html>

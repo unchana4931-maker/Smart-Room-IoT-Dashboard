@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Database | RoomSense</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Tahoma,sans-serif;background:#f4f7fb;color:#1e293b}
+header{background:#17233b;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+a{color:#4169e1;text-decoration:none}
+header a{color:white}
+main{max-width:1100px;margin:30px auto;padding:0 20px}
+.card{background:white;padding:22px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 20px #17233b0b;overflow:auto}
+h1{font-size:25px}h2{font-size:18px}
+p{color:#718096;font-size:13px;line-height:1.7}
+table{width:100%;border-collapse:collapse;min-width:500px;font-size:13px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #e9edf4}
+th{background:#f8faff;color:#64748b}
+pre{background:#17233b;color:#dbeafe;padding:18px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.7}
+button{background:#4169e1;color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<strong>⌁ RoomSense | Database</strong>
+<a href="index.html">← กลับ Dashboard</a>
+</header>
+<main>
+<h1>ฐานข้อมูล Smart Room IoT</h1>
+<p>ตัวอย่างโครงสร้างฐานข้อมูลสำหรับระบบตรวจวัดเซนเซอร์และควบคุม Output 4 ช่อง</p>
+
+<div class="card">
+<h2>ตาราง Sensors</h2>
+<table>
+<tr><th>sensor_id (PK)</th><th>sensor_name</th><th>sensor_type</th><th>unit</th><th>location</th></tr>
+<tr><td>1</td><td>Temperature</td><td>DHT22</td><td>°C</td><td>Living Room</td></tr>
+<tr><td>2</td><td>Humidity</td><td>DHT22</td><td>%</td><td>Living Room</td></tr>
+<tr><td>3</td><td>Light</td><td>LDR</td><td>lux</td><td>Living Room</td></tr>
+<tr><td>4</td><td>Motion</td><td>PIR</td><td>state</td><td>Entrance</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>ตาราง Sensor_Readings</h2>
+<table>
+<tr><th>reading_id (PK)</th><th>sensor_id (FK)</th><th>value</th><th>recorded_at</th><th>status</th></tr>
+<tr><td>101</td><td>1</td><td>27.4</td><td>2026-12-23 11:15:00</td><td>normal</td></tr>
+<tr><td>102</td><td>2</td><td>61</td><td>2026-12-23 11:15:01</td><td>normal</td></tr>
+<tr><td>103</td><td>3</td><td>420</td><td>2026-12-23 11:15:02</td><td>normal</td></tr>
+<tr><td>104</td><td>4</td><td>1</td><td>2026-12-23 11:15:03</td><td>detected</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>ตาราง Output_Devices</h2>
+<table>
+<tr><th>output_id (PK)</th><th>output_name</th><th>pin</th><th>current_state</th></tr>
+<tr><td>1</td><td>Room Light</td><td>GPIO 16</td><td>OFF</td></tr>
+<tr><td>2</td><td>Fan</td><td>GPIO 17</td><td>ON</td></tr>
+<tr><td>3</td><td>Air Conditioner</td><td>GPIO 18</td><td>OFF</td></tr>
+<tr><td>4</td><td>Buzzer</td><td>GPIO 19</td><td>OFF</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>SQL สำหรับสร้างฐานข้อมูล MySQL</h2>
+<pre id="sql">CREATE DATABASE smart_room_iot
+CHARACTER SET utf8mb4;
+USE smart_room_iot;
+
+CREATE TABLE Sensors (
+  sensor_id INT AUTO_INCREMENT PRIMARY KEY,
+  sensor_name VARCHAR(100) NOT NULL,
+  sensor_type VARCHAR(50) NOT NULL,
+  unit VARCHAR(20),
+  location VARCHAR(100)
+);
+
+CREATE TABLE Sensor_Readings (
+  reading_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  sensor_id INT NOT NULL,
+  value DECIMAL(10,2) NOT NULL,
+  recorded_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  status VARCHAR(30) DEFAULT 'normal',
+  FOREIGN KEY (sensor_id) REFERENCES Sensors(sensor_id)
+);
+
+CREATE TABLE Output_Devices (
+  output_id INT AUTO_INCREMENT PRIMARY KEY,
+  output_name VARCHAR(100) NOT NULL,
+  pin VARCHAR(20),
+  current_state BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE Output_Logs (
+  log_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  output_id INT NOT NULL,
+  state BOOLEAN NOT NULL,
+  changed_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (output_id) REFERENCES Output_Devices(output_id)
+);
+
+INSERT INTO Sensors
+(sensor_name,sensor_type,unit,location) VALUES
+('Temperature','DHT22','°C','Living Room'),
+('Humidity','DHT22','%','Living Room'),
+('Light','LDR','lux','Living Room'),
+('Motion','PIR','state','Entrance');
+
+INSERT INTO Output_Devices
+(output_name,pin,current_state) VALUES
+('Room Light','GPIO 16',FALSE),
+('Fan','GPIO 17',TRUE),
+('Air Conditioner','GPIO 18',FALSE),
+('Buzzer','GPIO 19',FALSE);</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('sql').textContent).then(()=>alert('คัดลอก SQL แล้ว')).catch(()=>alert('กรุณาคัดลอก SQL ด้วยตนเอง'))">คัดลอก SQL</button>
+<p>หมายเหตุ: ข้อมูลบนหน้านี้เป็นตัวอย่าง ต้องนำ SQL ไปรันใน MySQL เพื่อสร้างฐานข้อมูลจริง</p>
+</div>
+</main>
+</body>
+</html>

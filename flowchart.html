@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flowchart | RoomSense</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Tahoma,sans-serif;background:#f4f7fb;color:#1e293b}
+header{background:#17233b;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+header a{color:white;text-decoration:none}
+main{max-width:1100px;margin:30px auto;padding:0 20px}
+.card{background:white;padding:22px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 20px #17233b0b}
+h1{font-size:25px}h2{font-size:18px}
+p,li{color:#718096;font-size:14px;line-height:1.8}
+.diagram{overflow:auto;padding:15px;background:#fbfcff;border:1px solid #e8edf4;border-radius:12px}
+.mermaid{min-width:600px;text-align:center}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head>
+<body>
+<header>
+<strong>⌁ RoomSense | Flowchart</strong>
+<a href="index.html">← กลับ Dashboard</a>
+</header>
+<main>
+<h1>Flowchart ระบบ Smart Room IoT</h1>
+<p>แผนผังแสดงขั้นตอนการอ่านค่าเซนเซอร์ บันทึกฐานข้อมูล และควบคุมอุปกรณ์ Output</p>
+
+<div class="card">
+<h2>แผนผังการทำงาน</h2>
+<div class="diagram">
+<pre class="mermaid">
+flowchart TD
+    A(["เริ่มต้นระบบ"]) --> B["เชื่อมต่อเซนเซอร์ IoT"]
+    B --> C["อ่านค่าเซนเซอร์ 4 ชนิด"]
+    C --> D{"อ่านข้อมูลสำเร็จหรือไม่"}
+    D -- ไม่สำเร็จ --> E["แจ้งเตือน Sensor Error"]
+    E --> C
+    D -- สำเร็จ --> F["ตรวจสอบข้อมูล"]
+    F --> G[("บันทึกลงฐานข้อมูล")]
+    G --> H["แสดง Dashboard"]
+    H --> I["ผู้ใช้เลือก Output 1-4"]
+    I --> J["สั่งเปิดหรือปิดอุปกรณ์"]
+    J --> K{"ทำงานต่อหรือไม่"}
+    K -- ใช่ --> C
+    K -- ไม่ --> L(["สิ้นสุด"])
+</pre>
+</div>
+</div>
+
+<div class="card">
+<h2>อธิบายขั้นตอน</h2>
+<ol>
+<li>เริ่มระบบและเชื่อมต่อเซนเซอร์</li>
+<li>อ่านค่าอุณหภูมิ ความชื้น แสง และการเคลื่อนไหว</li>
+<li>ตรวจสอบว่าข้อมูลที่อ่านได้ถูกต้องหรือไม่</li>
+<li>บันทึกข้อมูลพร้อมวันและเวลาลงฐานข้อมูล</li>
+<li>แสดงข้อมูลให้ผู้ใช้ดูบน Dashboard</li>
+<li>ผู้ใช้สั่งเปิดหรือปิดอุปกรณ์ Output จำนวน 4 ช่อง</li>
+<li>วนกลับไปอ่านข้อมูลรอบใหม่</li>
+</ol>
+<p>หมายเหตุ: แผนผังนี้เป็นแบบจำลองการออกแบบ การทำงานจริงต้องพัฒนาโปรแกรมเชื่อมต่อเซนเซอร์และฐานข้อมูลเพิ่มเติม</p>
+</div>
+</main>
+<script>
+mermaid.initialize({startOnLoad:true,theme:'default',flowchart:{useMaxWidth:true,htmlLabels:true}});
+</script>
+</body>
+</html>

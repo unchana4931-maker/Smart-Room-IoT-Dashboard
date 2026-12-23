@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoomSense IoT Dashboard</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f4f7fb;
+  color: #1e293b;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+aside {
+  width: 230px;
+  flex-shrink: 0;
+  background: #17233b;
+  color: white;
+  padding: 25px 18px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 35px;
+}
+
+.logo span {
+  color: #60a5fa;
+}
+
+nav a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 13px;
+  margin: 5px 0;
+  border-radius: 9px;
+  transition: .2s;
+}
+
+nav a:hover,
+nav a.active {
+  background: #344767;
+  color: white;
+}
+
+main {
+  flex: 1;
+  padding: 28px;
+  min-width: 0;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+p {
+  color: #718096;
+  font-size: 13px;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  background: #4169e1;
+  color: white;
+  font-size: 13px;
+  transition: .2s;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px #17233b0b;
+  border: 1px solid #e8edf5;
+  min-width: 0;
+}
+
+.label {
+  font-size: 13px;
+  color: #718096;
+}
+
+.value {
+  font-size: 29px;
+  font-weight: bold;
+  margin: 13px 0;
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  font-size: 24px;
+}
+
+.status {
+  display: inline-block;
+  font-size: 12px;
+  color: #15966a;
+  background: #e7f8f0;
+  padding: 6px 9px;
+  border-radius: 20px;
+}
+
+.section {
+  margin-top: 23px;
+}
+
+.section-title {
+  font-size: 17px;
+  margin: 0 0 15px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+}
+
+.output {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.output:last-child {
+  border: 0;
+}
+
+.output small {
+  display: block;
+  color: #718096;
+  margin-top: 5px;
+}
+
+.output button {
+  min-width: 65px;
+}
+
+.off {
+  background: #e9edf5;
+  color: #475569;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 13px 8px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+th {
+  color: #718096;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.links a {
+  display: block;
+  padding: 16px;
+  background: #f7f9ff;
+  border: 1px solid #e6ebfa;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #3454b4;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.links a:hover {
+  background: #e8eeff;
+  transform: translateY(-2px);
+}
+
+.updated {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.demo-note {
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: #fff7e6;
+  color: #925f08;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .layout {
+    display: block;
+  }
+
+  aside {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .logo {
+    margin-bottom: 12px;
+  }
+
+  nav {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  nav a {
+    white-space: nowrap;
+    padding: 10px;
+  }
+
+  main {
+    padding: 16px;
+  }
+
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .grid {
+    gap: 10px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .value {
+    font-size: 23px;
+  }
+
+  .links {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside>
+  <div class="logo">⌁ <span>Room</span>Sense</div>
+
+  <nav>
+    <a class="active" href="#dashboard">▦ Dashboard</a>
+    <a href="#outputs">⚡ Outputs</a>
+    <a href="#history">▤ Sensor History</a>
+    <a href="database.html">▥ Database</a>
+    <a href="flowchart.html">⑂ Flowchart</a>
+    <a href="er-diagram.html">◇ ER Diagram</a>
+  </nav>
+</aside>
+
+<main id="dashboard">
+
+<header>
+  <div>
+    <h1>Smart Room Dashboard</h1>
+    <p>ระบบติดตามและควบคุมอุปกรณ์ IoT</p>
+  </div>
+
+  <button onclick="refreshData()">
+    ↻ อัปเดตข้อมูล
+  </button>
+</header>
+
+<!-- SENSOR CARDS -->
+<div class="grid">
+
+  <div class="card">
+    <div class="icon">🌡️</div>
+    <p class="label">Temperature</p>
+    <div class="value">
+      <span id="temp">27.4</span> °C
+    </div>
+    <span class="status" id="tempStatus">● ปกติ</span>
+  </div>
+
+  <div class="card">
+    <div class="icon">💧</div>
+    <p class="label">Humidity</p>
+    <div class="value">
+      <span id="humidity">61</span> %
+    </div>
+    <span class="status">● พร้อมใช้งาน</span>
+  </div>
+
+  <div class="card">
+    <div class="icon">💡</div>
+    <p class="label">Light Intensity</p>
+    <div class="value">
+      <span id="light">420</span> lux
+    </div>
+    <span class="status">● พร้อมใช้งาน</span>
+  </div>
+
+  <div class="card">
+    <div class="icon">🚶</div>
+    <p class="label">Motion Sensor</p>
+    <div class="value" style="font-size:23px" id="motion">
+      Detected
+    </div>
+    <span class="status" id="motionStatus">● ตรวจพบการเคลื่อนไหว</span>
+  </div>
+
+</div>
+
+<!-- OUTPUTS AND HISTORY -->
+<div class="section two">
+
+  <div class="card" id="outputs">
+    <h3 class="section-title">⚡ สถานะอุปกรณ์ Output</h3>
+
+    <div class="output">
+      <div>
+        💡 ไฟห้อง
+        <small>Output 1 · GPIO 16</small>
+      </div>
+      <button class="off" aria-pressed="false"
+        onclick="toggleOutput(this)">ปิด</button>
+    </div>
+
+    <div class="output">
+      <div>
+        🌀 พัดลม
+        <small>Output 2 · GPIO 17</small>
+      </div>
+      <button aria-pressed="true"
+        onclick="toggleOutput(this)">เปิด</button>
+    </div>
+
+    <div class="output">
+      <div>
+        ❄️ เครื่องปรับอากาศ
+        <small>Output 3 · GPIO 18</small>
+      </div>
+      <button class="off" aria-pressed="false"
+        onclick="toggleOutput(this)">ปิด</button>
+    </div>
+
+    <div class="output">
+      <div>
+        🔔 สัญญาณเตือน
+        <small>Output 4 · GPIO 19</small>
+      </div>
+      <button class="off" aria-pressed="false"
+        onclick="toggleOutput(this)">ปิด</button>
+    </div>
+  </div>
+
+  <div class="card" id="history">
+    <h3 class="section-title">▤ ข้อมูลเซนเซอร์ล่าสุด</h3>
+
+    <p>
+      เวลาอัปเดต:
+      <strong id="updated">--:--:--</strong>
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>เซนเซอร์</th>
+          <th>ค่า</th>
+          <th>สถานะ</th>
+        </tr>
+      </thead>
+
+      <tbody id="records">
+        <tr>
+          <td>Temperature</td>
+          <td>27.4 °C</td>
+          <td>ปกติ</td>
+        </tr>
+        <tr>
+          <td>Humidity</td>
+          <td>61 %</td>
+          <td>ปกติ</td>
+        </tr>
+        <tr>
+          <td>Light</td>
+          <td>420 lux</td>
+          <td>ปกติ</td>
+        </tr>
+        <tr>
+          <td>Motion</td>
+          <td>Detected</td>
+          <td>ทำงาน</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="updated">
+      จำลองการอัปเดตข้อมูลทุก 10 วินาที
+    </div>
+  </div>
+
+</div>
+
+<!-- DOCUMENT LINKS -->
+<div class="section card">
+  <h3 class="section-title">📚 เอกสารระบบ</h3>
+
+  <div class="links">
+    <a href="database.html">
+      ▥ <strong>Database</strong>
+      <br><br>
+      ดูตารางฐานข้อมูลและตัวอย่าง SQL
+    </a>
+
+    <a href="flowchart.html">
+      ⑂ <strong>Flowchart</strong>
+      <br><br>
+      ดูแผนผังการทำงานของระบบ
+    </a>
+
+    <a href="er-diagram.html">
+      ◇ <strong>ER Diagram</strong>
+      <br><br>
+      ดูความสัมพันธ์ของฐานข้อมูล
+    </a>
+  </div>
+</div>
+
+<div class="demo-note">
+  ⚠️ โหมดสาธิต: ข้อมูลเซนเซอร์เป็นข้อมูลจำลอง
+  ปุ่ม Output เปลี่ยนเฉพาะสถานะบนหน้าเว็บ
+  ยังไม่ได้เชื่อมต่อ ESP32 หรือฐานข้อมูลจริง
+</div>
+
+<footer>
+  RoomSense IoT Dashboard · Educational Demo
+</footer>
+
+</main>
+</div>
+
+<script>
+function toggleOutput(button) {
+  const currentlyOff = button.textContent.trim() === "ปิด";
+  const newState = currentlyOff;
+
+  button.textContent = newState ? "เปิด" : "ปิด";
+  button.classList.toggle("off", !newState);
+  button.setAttribute("aria-pressed", String(newState));
+}
+
+function refreshData() {
+  const temperature = (26 + Math.random() * 4).toFixed(1);
+  const humidity = Math.floor(45 + Math.random() * 26);
+  const light = Math.floor(200 + Math.random() * 500);
+  const motion = Math.random() > 0.5 ? "Detected" : "No Motion";
+
+  document.getElementById("temp").textContent = temperature;
+  document.getElementById("humidity").textContent = humidity;
+  document.getElementById("light").textContent = light;
+  document.getElementById("motion").textContent = motion;
+
+  document.getElementById("motionStatus").textContent =
+    motion === "Detected" ? "● ตรวจพบการเคลื่อนไหว" : "● ไม่พบการเคลื่อนไหว";
+
+  document.getElementById("updated").textContent =
+    new Date().toLocaleTimeString("th-TH");
+
+  document.getElementById("records").innerHTML = `
+    <tr>
+      <td>Temperature</td>
+      <td>${temperature} °C</td>
+      <td>ปกติ</td>
+    </tr>
+    <tr>
+      <td>Humidity</td>
+      <td>${humidity} %</td>
+      <td>ปกติ</td>
+    </tr>
+    <tr>
+      <td>Light</td>
+      <td>${light} lux</td>
+      <td>ปกติ</td>
+    </tr>
+    <tr>
+      <td>Motion</td>
+      <td>${motion}</td>
+      <td>${motion === "Detected" ? "ตรวจพบ" : "ไม่พบ"}</td>
+    </tr>
+  `;
+}
+
+document.getElementById("updated").textContent =
+  new Date().toLocaleTimeString("th-TH");
+
+setInterval(refreshData, 10000);
+</script>
+
+</body>
+</html>
